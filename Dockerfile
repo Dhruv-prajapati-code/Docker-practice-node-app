@@ -1,10 +1,13 @@
 FROM node:18-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm install --only=production
+RUN npm install 
 COPY . .
 
 FROM node:18-slim 
-COPY --from=build /app ./
+WORKDIR /app
+COPY --from=build /app .
+RUN npm install --production
+COPY . .
 EXPOSE 3000
 CMD [ "npm", "start" ]
